@@ -1,5 +1,52 @@
 # Campus Attendance
 
+## About
+
+Campus Attendance is a Django portal for managing departments, faculty, students,
+class routines and attendance. Faculty generate rotating classroom QR codes.
+Students verify their registered passkeys to submit attendance.
+
+### Features
+
+- Department and section filters for students, routines and reports
+- Faculty approval, department head assignment and role based access
+- Rotating QR codes, passkey enrollment and duplicate check-in prevention
+- Attendance history, corrections and CSV/Excel roster import
+- Excel and PDF reports, activity logs and institution settings
+- Responsive templates, privacy and terms pages
+
+### Requirements
+
+| Component | Requirement |
+| --- | --- |
+| Python | 3.13 and pip |
+| Database | SQLite for local development, PostgreSQL for production |
+| Browser | A current browser with WebAuthn support for passkeys |
+| HTTPS | A trusted, stable hostname for phone passkey registration and check-in |
+| Node.js | Optional for the Windows multiworker launcher and npm based local PostgreSQL setup |
+| Docker | Optional Docker Compose installation for the supplied deployment configuration |
+
+Python packages are pinned in [requirements.txt](requirements.txt). Install them
+inside a virtual environment using the commands below.
+
+### Configuration
+
+| Variable | Purpose |
+| --- | --- |
+| `DJANGO_SECRET_KEY` | Private Django secret for production |
+| `DJANGO_DEBUG` | Set to `0` in production |
+| `DJANGO_ALLOWED_HOSTS` | Comma separated hostnames accepted by Django |
+| `QR_BASE_URL` | Optional HTTPS origin used in attendance QR links |
+| `PGDATABASE`, `PGUSER`, `PGPASSWORD` | PostgreSQL connection settings |
+| `PGHOST`, `PGPORT` | PostgreSQL host and port |
+| `CAMPUS_DOMAIN` | Public hostname for the Docker Compose and Caddy configuration |
+| `ATTENDANCE_BACKUP_KEY` | Private Fernet key for encrypted snapshots |
+| `TRUST_TLS_PROXY` | Set to `1` only behind a trusted TLS proxy |
+
+Keep credentials in a private environment configuration. Never commit keys,
+student records, database files or backups.
+
+
 ## Project structure
 
 ```text
@@ -47,7 +94,7 @@ The sign-in, registration, roster, correction and attendance screens ask for per
 
 Open **Privacy Policy → Permission choices on this browser** to review or clear the last checkbox choices. The portal uses signed, HTTP-only cookies lasting 30 days. A saved choice never replaces a fresh confirmation or grants browser location access. Clearing these cookies does not delete attendance or change account acceptance.
 
-New faculty accept the terms at registration. Initial administrator setup asks for an explicit YES in the console. Existing faculty without a current record review the terms on their next sign-in. Administrators can accept during sign-in. If confirmation is still needed after the authenticator code is verified, the sign-in screen asks once without requesting another code. The portal then opens the originally requested page or the dashboard. Staff can see their own acceptance on the Terms and Conditions page. Administrators can also see the read-only acceptance fields in a faculty member’s record. When revising the terms, update TERMS_VERSION in config/settings.py so the next sign-in asks for the new version.
+New faculty accept the terms at registration. Initial administrator setup asks for an explicit YES in the console. Existing faculty without a current record review the terms on their next sign-in. Administrators can accept during sign-in. If confirmation is still needed after the authenticator code is verified, the sign-in screen asks once without requesting another code. The portal then opens the originally requested page or the dashboard. Staff can see their own acceptance on the Terms and Conditions page. Administrators can also see the read-only acceptance fields in a faculty member’s record. When revising the terms, update TERMS_VERSION in backend/config/settings.py so the next sign-in asks for the new version.
 
 ## Finding a section
 
@@ -105,4 +152,4 @@ docker compose exec backups python manage.py snapshot
 
 The backup service takes an encrypted application snapshot daily after 02:00 IST, excluding session cookies and classroom coordinates. Copy snapshots off the server, monitor the job and set a retention policy. No files are automatically pruned. Local development does not run the worker automatically. For recovery, migrate a clean database using the original Django secret, skip seeding, and run **python manage.py snapshot --restore PATH** with the original backup key. Close any interrupted sessions. Check accounts, totals, exports and authenticator login before switching traffic. Application snapshots complement database-level backups.
 
-Before a public pilot, review HSTS subdomain and preload settings with the domain owner, check font coverage in PDF exports, configure monitoring and off-site recovery, and verify physical camera scanning and indoor geolocation. The current rate limiter uses process-local memory. Use a shared limiter before deploying multiple application instances.
+Before a public pilot, review HSTS subdomain and preload settings with the domain owner, check font coverage in PDF exports, configure monitoring and off-site recovery, and verify physical camera scanning and passkey enrollment. The current rate limiter uses process-local memory. Use a shared limiter before deploying multiple application instances.
