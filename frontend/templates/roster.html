@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block main %}
 <div class="directory">
-<div class="section-title"><h1>Students</h1><div class="actions">{% if user.is_superuser %}{% if archived %}<a href="/students/">Active students</a>{% else %}<a href="?archived=1">Archived students</a>{% endif %}{% endif %}<a class="btn alt" href="/students/import/">Import roster</a><a class="btn" href="/students/add/">Add student</a></div></div>
+<div class="section-title"><h1>Students</h1><div class="actions">{% if user.is_superuser %}{% if archived %}<a href="/students/">Active students</a>{% else %}<a href="?archived=1">Archived students</a>{% endif %}{% endif %}{% if editable %}<a class="btn alt" href="/students/import/">Import roster</a><a class="btn" href="/students/add/">Add student</a>{% endif %}</div></div>
 <section>{% include "filter_panel.html" with action="Search" directory=True %}</section>
 <section><div class="section-title"><h2>{{ archived|yesno:"Archived,Active" }} students · {{ results.paginator.count }}</h2>{% include "pages.html" %}</div>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Unique ID</th><th>Student name</th><th>Department</th><th>Course</th><th>Batch</th><th>Semester</th><th>Section</th><th>Actions</th></tr></thead>

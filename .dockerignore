@@ -1,6 +1,6 @@
 *
-!college/
-!config/
+!backend/
+!frontend/
 !requirements.txt
 !manage.py
 **/__pycache__

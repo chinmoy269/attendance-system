@@ -7,7 +7,7 @@ const path = require('node:path');
 const os = require('node:os');
 const fs = require('node:fs');
 const readline = require('node:readline');
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '..', '..');
 const python = process.env.CAMPUS_PYTHON || path.join(root, '.venv', 'Scripts', 'python.exe');
 const port = Number(process.argv[2] || 8010);
 const size = Number(process.env.CAMPUS_WORKERS || Math.min(5, Math.max(1, os.availableParallelism() - 2)));
@@ -16,7 +16,7 @@ const workers = [];
 // Only public assets. Never cache HTML, sessions, attendance results or QR codes.
 const assets = new Map();
 const mime = {'.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml'};
-const files = path.join(root, 'college', 'static');
+const files = path.join(root, 'frontend', 'static');
 for (const name of fs.readdirSync(files)) {
   const type = mime[path.extname(name)];
   if (type) assets.set('/static/' + name, {type, body:fs.readFileSync(path.join(files, name))});
@@ -31,7 +31,7 @@ function shutdown(code) {
 }
 function startWorker() {
   const child = spawn(python, ['-m', 'config.worker', 'local', '0'], {
-    cwd: root, stdio: ['pipe', 'pipe', 'inherit'], windowsHide: true,
+    cwd: root, env: {...process.env, PYTHONPATH:[path.join(root, 'backend'), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter)}, stdio: ['pipe', 'pipe', 'inherit'], windowsHide: true,
   });
   const worker = {child, agent: new http.Agent({keepAlive:true, maxSockets:8}),
     interactive: new http.Agent({keepAlive:true, maxSockets:2}), active:0};

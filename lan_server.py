@@ -26,6 +26,7 @@ def main():
         sys.exit("Enter your computer's private Wi-Fi IPv4 address, for example 192.168.1.105.")
 
     env = os.environ.copy()
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(Path(__file__).resolve().parent / "backend"), env.get("PYTHONPATH")]))
     env["DJANGO_ALLOWED_HOSTS"] = f"localhost,127.0.0.1,{ip}"
     env["CAMPUS_LAN"] = "1"
     root = Path(__file__).resolve().parent

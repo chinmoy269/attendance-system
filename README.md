@@ -1,5 +1,21 @@
 # Campus Attendance
 
+## Project structure
+
+```text
+backend/
+  college/        Django models, views, forms and migrations
+  config/         Django settings, routing and server processes
+frontend/
+  templates/      Django HTML templates
+  static/         CSS, JavaScript and images
+tools/            Project maintenance tools
+manage.py         Django command entry point
+```
+
+The root also contains the Windows launchers, dependency list and deployment files.
+Local databases, keys and generated assets remain outside the source folders.
+
 ## Local setup
 
 Install Python 3.13, then run these commands in the project directory.
