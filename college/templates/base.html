@@ -1,0 +1,53 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ title|default:page_title }} · {% endblock %}{{ campus_name }}</title>
+  <meta name="description" content="{{ description }} {{ campus_name }}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'style.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'portal.css' %}?v=3">
+  <script defer src="{% static 'portal.js' %}?v=4"></script>
+  {% if user.is_superuser %}<link rel="stylesheet" href="{% static 'management.css' %}">{% endif %}
+  <link rel="stylesheet" href="{% static 'permissions.css' %}">
+  <script defer src="{% static 'permissions.js' %}"></script>
+  <script defer src="{% static 'app.js' %}?v=9"></script>
+  <script defer src="{% static 'filters.js' %}?v=2"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="masthead">
+  <div class="topbar">
+    <a class="wordmark" href="{% if student_gateway %}{% url 'passkey_enroll' %}{% elif user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'login' %}{% endif %}">
+      <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38" fill="none">
+        <rect width="40" height="40" rx="12" fill="#09594b"/>
+        <path d="M10 16v-4a2 2 0 0 1 2-2h4m8 0h4a2 2 0 0 1 2 2v4m0 8v4a2 2 0 0 1-2 2h-4m-8 0h-4a2 2 0 0 1-2-2v-4" stroke="#93e4be" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="m14 20 4 4 8-9" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <span>{{ campus_name }}</span>
+    </a>
+    {% if user.is_authenticated and not student_gateway %}
+    <button type="button" id="menu-toggle" aria-controls="portal-nav" aria-expanded="false">
+      {% include "icon.html" with icon="menu" %} <span>Menu</span>
+    </button>
+    <nav id="portal-nav" aria-label="Main navigation">
+      {% for route,label,active in portal_links %}
+      <a href="{% url route %}" {% if active %}aria-current="page"{% endif %}>
+        {% include "icon.html" with icon=route %}{{ label }}
+      </a>
+      {% endfor %}
+      <form action="{% url 'logout' %}" method="post">{% csrf_token %}
+        <button type="submit">{% include "icon.html" with icon="exit" %}Sign out</button>
+      </form>
+    </nav>
+    {% endif %}
+  </div>
+</header>
+<main id="content">
+  {% for message in messages %}<p role="alert" class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+  {% block main %}{% endblock %}
+</main>
+<footer class="legal-footer">{% include "footer_links.html" %}</footer>
+</body>
+</html>

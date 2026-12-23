@@ -1,0 +1,71 @@
+x-common: &common
+  build: .
+  restart: unless-stopped
+  environment: &env
+    DJANGO_DEBUG: "0"
+    TRUST_TLS_PROXY: "1"
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set a Django secret}
+    DJANGO_ALLOWED_HOSTS: ${CAMPUS_DOMAIN:?Set the public hostname}
+    PGHOST: db
+    PGUSER: attendance
+    PGDATABASE: attendance
+    PGPASSWORD: ${PGPASSWORD:?Set a database password}
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: attendance
+      POSTGRES_DB: attendance
+      POSTGRES_PASSWORD: ${PGPASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U attendance"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    <<: *common
+    command: ["sh","-ec","python manage.py migrate && python manage.py collectstatic --noinput && exec python -m config.pool"]
+    volumes:
+      - assets:/app/staticfiles
+    healthcheck:
+      test: ["CMD","python","-c","import socket; [socket.create_connection(('127.0.0.1',p),2).close() for p in range(8000,8005)]"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  backups:
+    <<: *common
+    environment:
+      <<: *env
+      ATTENDANCE_BACKUP_KEY: ${ATTENDANCE_BACKUP_KEY:?Set a Fernet key}
+    depends_on:
+      app:
+        condition: service_healthy
+    command: ["python","manage.py","backup_worker"]
+    volumes:
+      - snapshots:/app/backups
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80","443:443"]
+    environment:
+      CAMPUS_DOMAIN: ${CAMPUS_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - assets:/srv/assets:ro
+      - certificates:/data
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  assets:
+  database:
+  certificates:
+  snapshots:

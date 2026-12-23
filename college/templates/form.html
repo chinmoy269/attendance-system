@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block main %}
+<section class="compact"><h2>{{ title }}</h2>{% if lecture %}<p>{{ lecture }}</p><strong id="timer" data-seconds="{{ seconds }}"></strong>{% endif %}
+{% if summary %}<p>{{ summary }}</p>{% endif %}
+<form method="post" {% if locate %}data-locate="{{ locate }}" data-accuracy="{{ accuracy_limit }}"{% endif %}>{% csrf_token %}{% if confirm %}<input type="hidden" name="confirm" value="1">{% endif %}
+{% if nonce %}<input type="hidden" name="nonce" value="{{ nonce }}">{% endif %}
+{% if verified_student %}
+<p>Verified student · <strong>{{ verified_student.name }}</strong> · {{ verified_student.uid }}</p>
+{{ form.non_field_errors }}
+{% else %}{{ form.as_p }}{% endif %}
+{% if locate %}<p class="hint" aria-live="polite">Allow location access when prompted to verify the classroom location.</p>{% endif %}
+{% if locate %}
+<p class="location-info">{% if nonce %}Your location is checked during submission. The register does not save your coordinates.{% else %}The portal keeps the classroom point until you close attendance.{% endif %} <a href="{% url 'privacy' %}#location" target="_blank" rel="noopener">Location privacy</a></p>
+{% endif %}
+{% include "permissions.html" %}<button>{{ button }}</button>
+{% if form.classroom %}
+<div id="review-point" hidden>
+  <p id="estimate"></p>
+  {% include "map_permission.html" %}
+  <a data-map id="check-point" aria-disabled="true" target="_blank" rel="noopener noreferrer">Check detected point on Google Maps</a>
+  <p>Only confirm if the pin is on your classroom. Otherwise paste the correct coordinates above.</p>
+  <button type="button" class="alt" id="confirm-point" disabled>Confirm classroom and generate QR</button>
+</div>
+{% endif %}
+{% if archive %}<button class="danger" name="archive" value="1" formnovalidate data-confirm="Archive this student?">Archive student</button>{% endif %}
+</form></section>
+{% endblock %}

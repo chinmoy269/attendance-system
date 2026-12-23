@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block main %}
+<section><h2>Import students</h2><p>Use text formatting for IDs with leading zeros. Upload up to 1,000 rows and 2 MB. Use a plain workbook without macros or external links. <a href="/students/template/">Download CSV template</a></p>
+{% if preview %}<h3>Review {{ preview|length }} students</h3>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Class</th></tr></thead><tbody>
+{% for uid,name,pk,label in preview %}<tr><td>{{ uid }}</td><td>{{ name }}</td><td>{{ label }}</td></tr>{% endfor %}</tbody></table></div>
+<form method="post">{% csrf_token %}<label class="map-choice"><input type="checkbox" required autocomplete="off" name="allow_import" data-choice="import" value="yes"><span>{{ import_label }}</span></label><button name="confirm" value="{{ preview_id }}">Confirm import</button></form><a href="/students/import/">Choose another file</a>
+{% else %}<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}{% include "permissions.html" %}<button>Preview roster</button></form>{% endif %}</section>
+{% endblock %}

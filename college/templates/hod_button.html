@@ -1,0 +1,7 @@
+<form method="post" action="{% url 'head' d.pk %}?{{ filters }}"
+      data-confirm="{% if remove %}Remove {{ d.hod.full_name|default:d.hod.username }} as HOD of {{ d.name }}?{% else %}Appoint {{ member.full_name|default:member.username }} as HOD of {{ d.name }}?{% if d.hod %} This will replace {{ d.hod.full_name|default:d.hod.username }}.{% endif %}{% endif %}">
+  {% csrf_token %}
+  <input type="hidden" name="previous" value="{{ d.hod_id|default_if_none:'' }}">
+  {% if remove %}<button class="remove-head" name="action" value="remove">Remove HOD</button>
+  {% else %}<input type="hidden" name="faculty" value="{{ member.pk }}"><button name="action" value="appoint">Make HOD</button>{% endif %}
+</form>

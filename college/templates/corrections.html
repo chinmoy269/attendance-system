@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block main %}
+<section><h2>{% if pending_only %}Pending corrections{% else %}Correction requests{% endif %}</h2>
+{% if pending_only %}<p><a href="{% url 'corrections' %}">Show all requests</a></p>
+{% else %}<p><a href="{% url 'corrections' %}?status=pending">Show pending only</a></p>{% endif %}
+{% for item in items %}
+<div class="row"><strong>{{ item.mark.student }} · {{ item.mark.lecture.day }}</strong><br>{{ item.mark.lecture }}<p>{{ item.requester }} requested {{ item.requested_present|yesno:"present,absent" }} — {{ item.reason }}</p>
+{% if item.resolved %}{{ item.accepted|yesno:"Approved,Declined" }} by {{ item.reviewer }} · {{ item.resolved }}
+{% elif user.is_superuser %}<form class="actions" method="post" action="{% url 'review' item.pk %}{% if pending_only %}?status=pending{% endif %}">{% csrf_token %}<button name="decision" value="accept">Approve</button><button class="danger" name="decision" value="reject">Decline</button></form>{% else %}Awaiting review{% endif %}</div>
+{% empty %}{% if pending_only %}No pending requests.{% else %}No requests yet.{% endif %}{% endfor %}</section>
+{% endblock %}

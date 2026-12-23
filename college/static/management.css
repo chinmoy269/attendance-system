@@ -1,0 +1,70 @@
+.management {max-width: 1160px; margin: auto}
+.management.compact {max-width: 580px}
+.management .section-title h1 {margin-bottom: 8px}
+.utilities, .admin-tabs, .person-actions, .catalog-row {
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px;
+}
+.utilities, .person-actions {font-size:.91rem}
+.admin-tabs {margin:20px 0 22px; gap:6px; padding:6px; border:1px solid #dbe7e3; background:white; border-radius:15px}
+.admin-tabs a {text-align:center; flex:1; border-radius:10px; color:#41605b; padding:10px; font-size:.94rem}
+.admin-tabs a:hover, .admin-tabs a[aria-current] {background:#def3ea; color:#075843; text-decoration:none}
+.management .faculty-panel {padding-bottom:12px}
+.faculty-filters {display:flex; align-items:end; gap:12px; flex-wrap:wrap}
+.faculty-filters label {flex:1 1 180px; min-width:0; margin:0; font-size:.92rem}
+.faculty-filters label:first-child {flex-grow:1.4}
+.faculty-filters button, .faculty-filters > a, .faculty-filters select, .faculty-filters input {
+  min-height:46px; width:auto; margin:0; display:flex; align-items:center; justify-content:center
+}
+.faculty-filters input, .faculty-filters select {width:100%; margin-top:6px}
+.head-summary {
+  display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:#ecf7f1;
+  border:1px solid #d2ecdf; padding:20px; border-radius:16px; margin-top:22px
+}
+.head-summary > div {flex:1 1 224px; min-width:0}
+.head-summary svg {width:44px; height:44px; border-radius:14px; padding:10px; background:#09594b; color:#fff}
+.head-summary h2 {margin:4px 0; font-size:1.3rem}
+.head-summary span,.person-id span:not(.monogram) {color:#506865; font-size:.87rem; display:block}
+.head-summary .review {color:#885121; margin:6px 0 0}
+.results-title {margin:22px 0 12px}
+.results-title h2 {font-size:1.17rem}
+.person {display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 88px 192px; gap:14px; align-items:center}
+.person,.catalog-row {padding:16px 0; border-top:1px solid #e2ebe8}
+.person-id {display:flex; align-items:center; gap:12px; min-width:0}
+.person-id a {color:#183b35; font-weight:650}
+.monogram {width:40px; height:40px; display:grid; place-items:center; border-radius:50%; flex:none; background:#e2f3ee; color:#145749; font-weight:650}
+.department-name {display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px}
+.department-name > a:first-child:not(.tag) {font-weight:500; color:#335852}
+.tag {display:inline-flex; justify-self:start; align-items:center; padding:4px 10px; border-radius:20px; font-size:.79rem; font-weight:600; background:#f6eddf; color:#79542d}
+.tag.active {background:#eaf7ed; color:#27613e}
+.tag.head {background:#0d564c; color:white}
+.person-actions {justify-content:flex-end; gap:12px}
+.person button,.head-summary button {width:auto; margin:0; font-size:.88rem; padding:10px 14px; background:#def3ea; color:#09594b}
+.person button:hover,.head-summary button:hover {filter:brightness(.96)}
+.management .remove-head {border:1px solid #e2d2c9; color:#903d34; background:white}
+.catalog-row > div {flex:1 1 180px; min-width:0; font-weight:600}
+.catalog-row p {font-weight:400; margin:3px 0 0; font-size:.9rem}
+@media(max-width:900px) {
+  .person {grid-template-columns:1fr auto; gap:8px}
+  .person > .tag {grid-area:1/2; justify-self:end}
+  .faculty-filters label {flex-basis:40%}
+  .department-name {font-size:.92rem}
+  .admin-tabs a {font-size:.88rem; padding:10px 6px}
+}
+@media(max-width:560px) {
+  .head-summary {gap:10px; padding:14px}
+  .head-summary svg {display:none}
+  .management .utilities {gap:10px 14px}
+  .person-actions {grid-column:span 2; justify-content:space-between}
+  .department-name {grid-column:span 2}
+  .faculty-filters {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px}
+  .faculty-filters label {grid-column:1/-1}
+  .faculty-filters > a {padding:0 10px}
+  .admin-tabs {display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:2px}
+  .admin-tabs a {font-size:.8rem; padding:10px 1px; min-height:42px}
+  .admin-tabs a:last-child {grid-column:span 3}
+}
+@media(max-width:365px) {
+  .admin-tabs {grid-template-columns:repeat(2, minmax(0,1fr))}
+  .admin-tabs a:last-child {grid-column:span 2}
+}
+

@@ -1,0 +1,22 @@
+*
+!college/
+!config/
+!requirements.txt
+!manage.py
+**/__pycache__
+**/*.pyc
+# Never send local credentials, exports or databases in the build context.
+**/.env*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.sqlite*
+**/*.db
+**/*.sql
+**/*.dump
+**/*.backup
+**/*.csv
+**/*.xlsx
+**/*.log
+**/.git

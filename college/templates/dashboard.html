@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block main %}
+<small>{{ policy.institution }} · {% now "l, j F Y" %} · IST</small><h1>{{ user.full_name|default:user.username }}</h1>
+{% if holiday %}<p>Holiday · {{ holiday.name }}</p>{% endif %}
+<div class="stats">
+{% if user.is_superuser %}<a href="/students/"><strong>{{ students }}</strong>Students</a><a href="{% url 'faculty' %}?status=active"><strong>{{ faculty }}</strong>Active faculty</a><a href="{% url 'catalog' 'departments' %}"><strong>{{ departments }}</strong>Departments</a><a href="{% url 'corrections' %}?status=pending"><strong>{{ requests }}</strong>Pending corrections</a>{% endif %}
+<a href="{% url 'reports' %}?start={{ report_day }}&amp;end={{ report_day }}"><strong>{{ totals.present }} / {{ totals.total }}</strong>Present today · closed classes</a>
+</div>
+<div class="actions"><a class="btn" href="/attendance/create/">Create attendance QR</a><a class="btn alt" href="/students/add/">Add student</a>
+<a class="btn alt" href="/students/import/">Import roster</a>
+<a class="btn alt" href="/students/">Student directory</a></div>
+{% if user.is_superuser %}
+<section class="office"><div class="actions"><a href="{% url 'faculty' %}">Faculty &amp; HOD</a><a href="{% url 'catalog' 'departments' %}">Academic management</a><a href="/students/promote/">Promote students</a><a href="/settings/">Settings</a><a href="/activity/">Activity log</a></div>
+{% if pending %}<h2>Inactive faculty</h2>{% for member in pending %}<form class="row" method="post" action="{% url 'approve' member.pk %}">{% csrf_token %}{{ member.full_name }} · {{ member.username }} <button class="link">Approve access</button></form>{% endfor %}{% endif %}</section>
+{% endif %}
+<div class="grid"><section><h2>Live attendance</h2>{% for item in active %}<a class="row" href="{% url 'live' item.pk %}">{{ item }} · {{ item.day }}</a>{% empty %}<p>No open sessions.</p>{% endfor %}</section>
+<section><h2>Today’s routine</h2>{% for item in today %}<a class="row" href="/attendance/create/?slot={{ item.pk }}">{{ item.get_period_display }} · {{ item }}</a>{% empty %}<p>No classes scheduled today.</p>{% endfor %}</section></div>
+<section><h2>Last seven days</h2><div class="week">
+{% for day,pct in week %}<a href="/reports/?start={{ day|date:'Y-m-d' }}&end={{ day|date:'Y-m-d' }}"><span>{% if pct != None %}{{ pct }}%{% else %}—{% endif %}</span><div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="{{ pct|default:0 }}" transform="translate(0 100) scale(1 -1)" fill="#108568"/></svg></div>{{ day|date:"D" }}</a>{% endfor %}</div>
+<p class="hint">Share of present marks across closed classes. Select a day to see the register.</p>
+<a href="/reports/?group=shortage">Low attendance</a> · <a href="/reports/?group=department">Departments</a></section>
+<section class="office"><h2>Recent attendance</h2><a href="/attendance/history/">View and filter history</a>{% for item in past %}<a class="row" href="{% url 'live' item.pk %}">{{ item.day }} · {{ item }}</a>{% empty %}<p>Closed sessions will appear here.</p>{% endfor %}</section>
+{% if events %}<section class="office"><h2>Recent activity</h2>{% for event in events %}<div class="row">{{ event.created }} · {{ event.actor }} · {{ event.action }}</div>{% endfor %}</section>{% endif %}
+{% endblock %}

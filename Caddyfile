@@ -1,0 +1,19 @@
+{$CAMPUS_DOMAIN} {
+    encode gzip
+    request_body {
+        max_size 3MB
+    }
+    handle_path /static/* {
+        root * /srv/assets
+        file_server
+    }
+    handle {
+        reverse_proxy app:8000 app:8001 app:8002 app:8003 app:8004 {
+            lb_policy least_conn
+            transport http {
+                max_conns_per_host 12
+                keepalive 20s
+            }
+        }
+    }
+}

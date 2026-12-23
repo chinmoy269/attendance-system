@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="directory management">
+  <div class="section-title"><div><small>Administration</small><h1>{{ title }}</h1></div>
+  <a class="btn" href="{% url 'academic_add' kind %}?{{ filters }}">Add {{ label }}</a></div>
+  {% include "admin_tabs.html" %}
+  <section>
+    <form class="faculty-filters" method="get">
+      {% if departments %}<label>Department<select name="department" data-filter-submit>
+        <option value="">All departments</option>{% for d in departments %}<option value="{{ d.pk }}" {% if department.pk == d.pk %}selected{% endif %}>{{ d }}</option>{% endfor %}
+      </select></label>{% endif %}
+      <label>Search {{ kind }}<input type="search" name="q" maxlength="150" value="{{ term }}"></label>
+      <button>Search</button><a href="{% url 'catalog' kind %}">Reset</a>
+    </form>
+    <div class="section-title results-title"><h2>{{ title }} · {{ results.paginator.count }}</h2>{% include "pages.html" %}</div>
+    {% for row in results %}
+      <div class="catalog-row">
+      {% if kind == "departments" %}
+        <div><a href="{% url 'faculty' %}?department={{ row.pk }}">{{ row.name }}</a> · {{ row.size }} faculty
+        <p>HOD · {% if row.hod %}{{ row.hod.full_name|default:row.hod.username }}{% else %}Unassigned{% endif %}</p></div>
+        <a href="{% url 'faculty' %}?department={{ row.pk }}">Faculty &amp; HOD</a>
+      {% elif kind == "courses" %}<div>{{ row.name }}<p>{{ row.department }}</p></div>
+      {% elif kind == "sections" %}<div>{{ row }}<p>{{ row.course.department }}</p></div><a href="{% url 'routine' %}?section={{ row.pk }}">Routine</a>
+      {% elif kind == "substitutions" %}<div>{{ row.day }} · {{ row.slot }}<p>{{ row.slot.faculty.full_name|default:row.slot.faculty.username }} → {{ row.faculty.full_name|default:row.faculty.username }}</p></div>
+      {% else %}<div>{{ row }}</div>{% endif %}
+      <a href="{% url 'academic_edit' kind row.pk %}?{{ filters }}">Edit</a>
+      </div>
+    {% empty %}<p>No {{ kind }} to show.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

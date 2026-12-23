@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="directory management">
+  <div class="section-title">
+    <div><small>Administration</small><h1>Faculty</h1></div>
+    <div class="utilities"><a href="{% url 'settings' %}">Settings</a><a href="{% url 'audit' %}">Activity log</a><a href="{% url 'admin_password' %}">Change password</a></div>
+  </div>
+  {% include "admin_tabs.html" %}
+  <section class="faculty-panel">
+    <form class="faculty-filters" method="get">
+      <label>Department
+        <select name="department" data-filter-submit>
+          <option value="">All departments</option>
+          {% for d in departments %}<option value="{{ d.pk }}" {% if department.pk == d.pk %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Show
+        <select name="status" data-filter-submit>
+          <option value="">All faculty</option>
+          <option value="active" {% if state == "active" %}selected{% endif %}>Active</option>
+          <option value="inactive" {% if state == "inactive" %}selected{% endif %}>Inactive</option>
+          <option value="heads" {% if state == "heads" %}selected{% endif %}>Department heads</option>
+          <option value="unassigned" {% if state == "unassigned" %}selected{% endif %}>No department</option>
+        </select>
+      </label>
+      <label>Name or faculty ID<input name="q" value="{{ term }}" type="search" maxlength="150"></label>
+      <button>Search</button><a href="{% url 'faculty' %}">Reset</a>
+    </form>
+    {% if department %}
+    <div class="head-summary">
+      {% include "icon.html" with icon="faculty" %}
+      <div><small>{{ department.name }} · Head of department</small>
+        {% if department.hod %}
+          <h2>{{ department.hod.full_name|default:department.hod.username }}</h2>
+          <span>{{ department.hod.username }}</span>
+          {% if department.hod.faculty_department_id != department.pk %}<p class="review">This HOD’s faculty profile lists {{ department.hod.faculty_department|default:"no department" }}. Review the appointment.</p>{% endif %}
+          {% if not department.hod.is_active %}<p class="review">This account is inactive.</p>{% endif %}
+        {% else %}<h2>No HOD assigned</h2><span>Choose an active faculty member below.</span>{% endif %}
+      </div>
+      {% if department.hod %}{% include "hod_button.html" with d=department remove=True %}{% endif %}
+    </div>
+    {% endif %}
+    <div class="section-title results-title"><h2>{{ results.paginator.count }} faculty member{{ results.paginator.count|pluralize }}</h2>
+      {% include "pages.html" %}
+    </div>
+    <div class="staff-list">
+    {% for person in results %}{% with d=person.faculty_department %}
+      <article class="person">
+        <div class="person-id">
+          <span class="monogram" aria-hidden="true">{{ person.full_name|default:person.username|first|upper }}</span>
+          <div><a href="{% url 'faculty_edit' person.pk %}?{{ filters }}">{{ person.full_name|default:person.username }}</a>
+            <span>{{ person.username }}</span>
+          </div>
+        </div>
+        <div class="department-name">{% if d %}<a href="?department={{ d.pk }}">{{ d.name }}</a>{% else %}Unassigned{% endif %}
+          {% for role in person.leads %}<a href="?department={{ role.pk }}" class="tag head">HOD{% if d.pk != role.pk %} · {{ role.name }}{% endif %}</a>{% endfor %}
+        </div>
+        <span class="tag {% if person.is_active %}active{% endif %}">{{ person.is_active|yesno:"Active,Inactive" }}</span>
+        <div class="person-actions">
+          {% if person.is_active and d and d.hod_id != person.pk %}
+            {% include "hod_button.html" with member=person %}
+          {% elif not d %}<a href="{% url 'faculty_edit' person.pk %}?{{ filters }}">Assign department</a>
+          {% elif not person.is_active %}<a href="{% url 'faculty_edit' person.pk %}?{{ filters }}">Review access</a>
+          {% elif not department %}{% include "hod_button.html" with remove=True %}{% endif %}
+          <a href="{% url 'faculty_edit' person.pk %}?{{ filters }}" aria-label="Edit {{ person.username }}">Edit</a>
+        </div>
+      </article>
+    {% endwith %}{% empty %}
+      <p class="no-results">No faculty match these filters. <a href="{% url 'faculty' %}">Show all faculty</a></p>
+    {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

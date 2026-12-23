@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy · {% endblock %}
+{% block main %}
+<section class="policy-page">
+  <small>{{ campus_name }}</small>
+  <h1>Privacy Policy</h1>
+  <p>This portal helps your institution record attendance, manage classes and resolve mistakes. Students register a passkey using an enrollment code from an administrator.</p>
+
+  <h2>Student records</h2>
+  <p>Staff enter or import your name, student ID, course, batch, semester and section. The portal stores your passkey public credential, verification counter, and the version and time of your terms acceptance. Your device handles fingerprint, face or PIN verification. The portal receives no biometric data.</p>
+  <p>The attendance register includes your class, subject, date, period, attendance status and check-in time. It also stores a browser marker to help prevent repeat check-ins for the same class.</p>
+
+  <h2 id="location">Location</h2>
+  <p>Passkey check-in does not request your location. Classroom coordinates saved by earlier versions are cleared when those sessions close.</p>
+
+  <h2>Staff accounts and cookies</h2>
+  <p>The portal uses staff names, IDs, department assignments and roles to manage access. It stores password hashes and encrypted administrator authenticator keys. New staff sessions expire after eight hours unless you sign out sooner. Session cookies keep staff signed in and connect a student's scan to their browser. A separate cookie helps verify form submissions.</p>
+  <p>The portal uses network addresses to limit repeated attempts. Server logs may include the time, network address and requested page. Staff activity logs record actions such as roster changes and attendance corrections.</p>
+
+  <h2 id="choices">Permission choices on this browser</h2>
+  <p>When you change a permission checkbox, this browser stores the choice in a signed cookie for 30 days. These cookies contain no names, IDs, passwords or coordinates. A previous choice never grants access for a new request.</p>
+  <p>Clearing cookies here removes the saved choices, but keeps your sign-in session and any terms acceptance recorded on your account.</p>
+  <p>For staff accounts, we save whether you accepted the terms, the version and the time of acceptance.</p>
+  {% if saved_choices %}
+    <ul>{% for label,allowed in saved_choices %}<li>{{ label }} — {{ allowed|yesno:"Checked,Unchecked" }}</li>{% endfor %}</ul>
+    <form method="post" action="{% url 'clear_choices' %}">{% csrf_token %}<button>Clear saved choices</button></form>
+  {% else %}<p>No permission choices saved on this browser.</p>{% endif %}
+
+  <h2>Who can see the information</h2>
+  <p>Signed-in staff can browse active student directories and timetables. Instructors can see attendance for their classes. Department heads also have access to attendance in their departments. Administrators manage records across the institution. Staff with report access can download records within their scope.</p>
+
+  <h2>Retention and corrections</h2>
+  <p>Archiving a student or promoting a class preserves attendance history. Records and logs can remain in the database and in backups. Ask your institution’s attendance administrator about retention, access or removal requests.</p>
+  <p>For an incorrect mark, give your instructor the class, date and period so they can request a correction. Report suspected misuse of personal information to the administrator. Never include a password or authenticator code in a report.</p>
+  <div class="related"><a href="{% url 'terms' %}">Terms and Conditions</a><a href="/">Return to portal</a></div>
+</section>
+{% endblock %}

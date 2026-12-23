@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block main %}
+<small>{{ lecture.day }} · {{ lecture.get_period_display }} IST</small><h2>{{ lecture }}</h2>
+<div class="grid" {% if not lecture.closed %}data-live data-paused="{{ lecture.paused|yesno:'1,0' }}"{% endif %}>
+{% if not lecture.closed and control %}<section class="center" id="display">{% if lecture.paused %}<h2>Attendance paused</h2>{% else %}<img id="qr" alt="Scan to mark attendance"><p id="refresh" aria-live="polite">Loading QR…</p>
+<p id="local-warning" hidden>Phone passkeys require a shared HTTPS address. Configure the QR to use that address.</p>
+<button class="link" id="expand">Full screen</button>{% endif %}
+<form method="post" action="{% url 'pause' lecture.pk %}">{% csrf_token %}
+{% if lecture.paused %}<button name="state" value="resume">Resume</button>{% else %}<button name="state" value="pause">Pause</button>{% endif %}</form>
+<form action="{% url 'close' lecture.pk %}" method="post" data-confirm="Close attendance and finalize absences?">{% csrf_token %}<button class="danger">Close attendance</button></form></section>{% endif %}
+<section><small>{% if lecture.closed %}FINAL{% else %}LIVE{% endif %}</small><h2><span id="count">{{ count }}</span> / {{ marks|length }} present</h2>
+{% for mark in marks %}<div class="row">{{ mark.student }} {% if lecture.closed %}{% if user.is_superuser %}<a href="{% url 'mark_edit' mark.pk %}">Edit mark</a>{% else %}<a href="{% url 'correct' mark.pk %}">Correct</a>{% endif %}{% endif %} <b data-mark="{{ mark.pk }}">{% if mark.present %}Present{% elif lecture.closed %}Absent{% else %}Waiting{% endif %}</b></div>{% endfor %}</section></div>
+{% endblock %}

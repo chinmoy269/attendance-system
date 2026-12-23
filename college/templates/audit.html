@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block main %}
+<section><h2>Activity log</h2><p>Up to 250 entries per category.</p>
+{% for item in events %}<div class="row">{{ item.created }} · {{ item.actor }} · {{ item.action }}<br>{{ item.detail }}</div>{% empty %}No activity yet.{% endfor %}
+<h2>Administrative changes</h2>{% for item in logs %}<div class="row">{{ item.action_time }} · {{ item.user }} · {{ item }}</div>{% endfor %}
+<h2>Promotions</h2>{% for item in promotions %}<div class="row">{{ item.created }} · {{ item.student }} · {{ item.previous }} → {{ item.destination }}</div>{% endfor %}</section>
+{% endblock %}

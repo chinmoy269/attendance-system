@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% block main %}
+<div class="directory">
+<small>Monday – Friday · IST</small><h1>Weekly routine</h1>
+<section>{% include "filter_panel.html" with action="View routine" target="/routine/" %}</section>
+{% if group %}
+<section>
+  <div class="section-title"><div><small>{{ group.course.department }}</small><h2>{{ group.course }} · Section {{ group.letter }}</h2>
+  <p>Batch {{ group.batch }} · Semester {{ group.semester }}</p></div>
+  {% include "pages.html" with label="Section" %}</div>
+  <div class="scroll timetable" tabindex="0" role="region" aria-label="Weekly timetable for {{ group }}">
+  <table><thead><tr><th scope="col">Day</th>
+  {% for n,time in periods %}<th scope="col">P{{ n }}<span>{{ time }}</span></th>
+  {% if n == 4 %}<th scope="col" class="lunch">Lunch<span>12:50–13:40</span></th>{% endif %}{% endfor %}
+  </tr></thead><tbody>
+  {% for day,label,cells in days %}<tr><th scope="row">{{ label }}</th>
+  {% for n,slot in cells %}<td>
+    {% if slot %}<div class="lesson">{{ slot.subject.name }}<span>{{ slot.faculty.full_name|default:slot.faculty.username }}</span>
+    {% if can_edit %}<a href="{% url 'slot' slot.pk %}#assignment">Edit</a>{% endif %}</div>
+    {% elif can_edit %}<a class="empty" aria-label="Add {{ label }} period {{ n }}" href="/routine/?section={{ group.pk }}&amp;weekday={{ day }}&amp;period={{ n }}#assignment">+ Add</a>
+    {% else %}<span aria-label="Free period">—</span>{% endif %}
+  </td>{% if n == 4 %}<td class="break-cell">Break</td>{% endif %}{% endfor %}
+  </tr>{% endfor %}
+  </tbody></table></div>
+  <div class="actions"><a href="/students/?section={{ group.pk }}">View section students</a><a href="/attendance/history/?section={{ group.pk }}">Attendance history</a></div>
+</section>
+{% else %}<section>No section matches these filters.</section>{% endif %}
+{% if form %}<section id="assignment"><h2>{% if editing %}Edit assignment{% else %}Class assignment{% endif %}</h2>
+<form method="post">{% csrf_token %}<div class="filters">{{ form.as_div }}</div>
+<div class="actions"><button>Save assignment</button>{% if editing %}<a href="/routine/?section={{ group.pk }}">Cancel</a>{% endif %}</div></form>
+{% if editing and user.is_superuser %}<form action="{% url 'routine_remove' editing.pk %}" method="post" data-confirm="Remove this assignment and its substitutions?">{% csrf_token %}<button class="danger">Remove assignment</button></form>{% endif %}
+</section>{% endif %}
+</div>{% endblock %}

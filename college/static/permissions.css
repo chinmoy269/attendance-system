@@ -1,0 +1,33 @@
+.permissions {
+  border: 1px solid #d4e5df;
+  border-radius: 14px;
+  padding: 10px 15px 14px;
+  margin: 22px 0 0;
+  text-align: left;
+  min-width: 0;
+}
+.permissions legend {font-weight: 650; font-size: .9rem; padding: 0 5px}
+.permissions label, label.map-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 10px;
+  font-size: .94rem;
+  text-align: left;
+  font-weight: 450;
+  line-height: 1.45;
+  cursor: pointer;
+  color: var(--body-fg, #24453f);
+}
+label.map-choice {margin: 18px 0 8px}
+.permissions input[type="checkbox"], .map-choice input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: #076951;
+  cursor: pointer;
+}
+.permissions p {font-size:.82rem; margin: 0; color:var(--body-quiet-color, #526863)}
+.permissions a {text-decoration:underline; text-underline-offset:2px}
+[data-map][aria-disabled=true] {cursor:not-allowed; color:#606f6c; text-decoration:none}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="compact">
+  <h1>Passkey enrollment code</h1>
+  <p>{{ student.name }} · {{ student.uid }}</p>
+  <p>After checking the student’s identity in person, give them this code privately. It expires in 15 minutes and can be used once. Registering replaces any existing passkey.</p>
+  <p><strong>{{ code }}</strong></p>
+  <p>Ask the student to open <a href="{% url 'passkey_enroll' %}">passkey registration</a> on their phone using the same HTTPS site.</p>
+  <a href="{% url 'roster' %}">Back to students</a>
+</section>
+{% endblock %}

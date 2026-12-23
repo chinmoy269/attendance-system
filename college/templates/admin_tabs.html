@@ -1,0 +1,6 @@
+<div class="admin-tabs" role="navigation" aria-label="Administration">
+  <a href="{% url 'faculty' %}" {% if not kind %}aria-current="page"{% endif %}>Faculty</a>
+  {% for key in catalog_keys %}
+    <a href="{% url 'catalog' key %}" {% if kind == key %}aria-current="page"{% endif %}>{{ key|capfirst }}</a>
+  {% endfor %}
+</div>

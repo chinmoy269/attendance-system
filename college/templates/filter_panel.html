@@ -1,0 +1,7 @@
+<form class="filter-panel" method="get" action="{{ target|default:request.path }}">
+  {% if archived %}<input type="hidden" name="archived" value="1">{% endif %}
+  {% if directory %}<label class="lookup">Search by ID or name
+  <input type="search" name="q" value="{{ term }}"></label>{% endif %}
+  <div class="filters">{{ filters.as_div }}</div>
+  <div class="actions"><button>{{ action }}</button><a href="{{ target|default:request.path }}{% if archived %}?archived=1{% endif %}">Reset</a></div>
+</form>

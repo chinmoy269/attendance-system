@@ -1,0 +1,175 @@
+@import url("footer.css");
+
+body {min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column}
+main {width: 100%; flex: 1}
+.legal-footer {border-top: 1px solid #d9e4e0}
+.masthead {position: relative; z-index: 10; box-shadow: 0 2px 8px #17392f05}
+.topbar {
+  min-height: 76px;
+  width: min(94%, 1400px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.wordmark {
+  display: flex; align-items: center; gap: 11px; min-width: 0;
+  font-size: 1.13rem; letter-spacing: -.04em; font-weight: 750; color: #103f39;
+}
+.wordmark span {overflow: hidden; white-space: nowrap; text-overflow: ellipsis}
+.masthead svg {flex: none; display: block}
+#portal-nav {
+  display: flex; flex: none; align-items: center; flex-wrap: nowrap; gap: 4px;
+  margin: 0; padding: 0; max-width: none;
+}
+#portal-nav a, #portal-nav button, #menu-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; white-space: nowrap; font-size: .9rem; font-weight: 600;
+  line-height: 1.3; color: #34544f; padding: 0 clamp(9px, .85vw, 15px);
+  min-height: 42px; border-radius: 11px; transition: background-color .15s, color .15s;
+}
+.masthead a:hover {text-decoration: none}
+#portal-nav a:hover, #menu-toggle {background-color: #edf5f1; color: #09594b}
+#portal-nav [aria-current="page"] {
+  background: #09594b; color: white; box-shadow: 0 2px 4px #0b51431a;
+}
+#portal-nav [aria-current="page"] .symbol {color: #a9f3d2}
+#portal-nav form {margin-left: 10px; padding-left: 15px; border-left: 1px solid #d8e4df}
+#portal-nav form button {
+  color: #893d36; background: #fff; border: 1px solid #e8d9d6; margin: 0;
+}
+#portal-nav form button:hover {background: #fef2ef; filter: none}
+#menu-toggle {display: none}
+:focus-visible {outline: 3px solid #34856d; outline-offset: 3px}
+.skip {position: fixed; z-index: 20; top: -8rem; left: 16px; background: white; padding: 12px}
+.skip:focus {top: 12px}
+@media (min-width: 1161px) and (max-width: 1300px) {
+  .topbar {width: 97%; gap: 8px}
+  #portal-nav {gap: 2px}
+  #portal-nav a, #portal-nav button {font-size: .86rem; padding-inline: 8px; gap: 5px}
+  #portal-nav form {margin-left: 5px; padding-left: 8px}
+}
+@media (max-width: 1160px) {
+  .topbar {width: 92%; min-height: 68px; flex-wrap: wrap; gap: 8px}
+  .topbar.collapsible {flex-wrap: nowrap}
+  .wordmark {font-size: 1.03rem; gap: 8px}
+  .wordmark svg {width: 34px}
+  .collapsible #menu-toggle {display: inline-flex}
+  #portal-nav {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    width: 100%; background: white; padding: 12px 0;
+  }
+  .collapsible #portal-nav {
+    position: absolute; top: calc(100% + 6px); right: 4%; padding: 12px;
+    width: min(92vw, 480px); max-height: calc(100dvh - 92px); overflow: auto;
+    border: 1px solid #d9e4df; border-radius: 16px; box-shadow: 0 14px 40px #0b342528;
+  }
+  #menu-toggle[aria-expanded="false"] + #portal-nav {display: none}
+  .topbar:not(.collapsible) #portal-nav {display: grid}
+  #portal-nav a, #portal-nav form button {justify-content: flex-start; min-height: 46px; padding: 0 12px}
+  #portal-nav form {margin: 0; padding: 0; border: 0}
+}
+@media (max-width: 420px) {
+  #portal-nav {grid-template-columns: 1fr}
+  #menu-toggle {min-height: 44px}
+}
+.policy-page {max-width: 780px; margin: auto}
+.policy-page h1 {font-size: clamp(2rem,4vw,2.65rem); margin: 8px 0 16px}
+.policy-page h2 {font-size: 1.22rem; margin: 26px 0 8px; letter-spacing: -.02em}
+.policy-page p {line-height: 1.7; margin: 0 0 14px; color: #384f4d}
+.policy-page .related {border-top: 1px solid #dce7e2; margin-top: 28px; padding-top: 18px}
+.policy-page .related a {display:inline-block; margin: 6px 20px 0 0}
+.policy-page strong, .location-info strong {cursor: text}
+.location-info {font-size: .9rem; color: #425b55}
+.week svg {width: 100%; height: 100%; border-radius: 6px}
+@media print {.masthead, .legal-footer, .skip {display: none}}
+
+/* The desktop table turns into labelled records when columns no longer fit. */
+main, main > *, .grid > *, .section-title > *, .actions > *, .footer-inner > *, label, fieldset, .stats > * {min-width:0; max-width:100%; overflow-wrap:anywhere}
+input,select,textarea,button,.btn,.footer-inner a {min-width:0;max-width:100%;overflow-wrap:anywhere}
+main {min-width:0}
+input[type=file] {padding-inline:6px}
+input[type=date] {min-height:46px}
+#content > p.success, #content > p.info {color:#125544; background:#def4e9; border:1px solid #c2e4d5}
+#content > p.info {background:#edf4f8;color:#284965;border-color:#d5e1ec}
+#content .scroll table {table-layout:fixed}
+#content .scroll {max-width:100%}
+#content .row {display:flow-root}
+#content .week {grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:1160px) {
+  .timetable th span {white-space:normal}
+  .scroll.timetable:has(.labelled) {max-height:none}
+  .timetable .labelled tbody {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+  .timetable .labelled tbody tr {border-radius:12px;border:1px solid #dbe7e3;overflow:hidden}
+  .timetable .labelled tbody th {display:block;width:100%;background:#103f39;color:white;position:static;padding:12px 16px}
+  .timetable .labelled tbody td {height:auto;min-height:54px;text-align:left;grid-template-columns:102px minmax(0,1fr);border-right:0}
+  .timetable .labelled .lesson {padding:9px;text-align:left}
+  .timetable .labelled .empty {margin:0}
+  #content .scroll.timetable:has(.labelled) {border:0}
+}
+@media(max-width:1160px) {
+  .timetable table.labelled, .timetable .labelled tr {display:block}
+  .timetable .labelled thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .timetable .labelled td {display:grid;align-items:center;padding:9px 14px;gap:10px}
+  .timetable .labelled td::before {content:attr(data-label);font-size:.77rem;color:#566c68;line-height:1.4;font-weight:600}
+}
+@media(max-width:900px) {
+  #content .scroll:not(.timetable):has(.labelled) {max-height:none;border:0}
+  .scroll:not(.timetable) table.labelled, .scroll:not(.timetable) .labelled tbody,
+  .scroll:not(.timetable) .labelled tr {display:block}
+  .scroll:not(.timetable) .labelled thead {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .scroll:not(.timetable) .labelled tr {border:1px solid #dbe7e3;border-radius:13px;margin-bottom:14px;overflow:hidden}
+  .scroll:not(.timetable) .labelled td {display:grid;grid-template-columns:34% minmax(0,1fr);align-items:center;gap:12px;padding:10px 12px}
+  .scroll:not(.timetable) .labelled td:first-child {background:#eef6f2;font-weight:600;color:#114b41}
+  .scroll:not(.timetable) .labelled td:last-child {border-bottom:0}
+  .scroll:not(.timetable) .labelled td[colspan] {display:block}
+  .scroll:not(.timetable) .labelled td[data-label]::before {content:attr(data-label);font-size:.83rem;color:#506765;font-weight:600}
+  .scroll:not(.timetable) .labelled td a {padding-block:5px}
+}
+@media(max-width:740px) {
+  .actions button,.actions .btn {min-height:44px}
+  .directory .filters input,.directory .filters select, .directory input {font-size:1rem}
+  input,select {padding-inline:10px}
+  .actions {gap:10px 14px}
+  .actions > a:not(.btn), .footer-inner a {display:inline-flex;align-items:center;min-height:40px}
+  .stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stats a {padding:14px}
+  .stats a:last-child:nth-child(odd) {grid-column:1/-1}
+  .stats strong {font-size:1.45rem}
+  #content .week {font-size:clamp(.64rem,3vw,.85rem)}
+  .compact {padding:20px}
+  .filters,.directory .filters {gap:12px}
+}
+@media(max-width:420px) {
+  .directory .filters {grid-template-columns:minmax(0,1fr)}
+  .section-title h1 {margin-bottom:8px}
+  .grid, .welcome {grid-template-columns:minmax(0,1fr)}
+  .timetable .labelled tbody td {grid-template-columns:90px minmax(0,1fr);padding-inline:9px}
+  .office {padding:18px}
+  .actions .btn {flex:1 1 auto;text-align:center}
+  .filters {grid-template-columns:minmax(0,1fr)}
+}
+.password-field {display:block; position:relative}
+.password-field input {padding-right:52px}
+.password-toggle {
+  position:absolute;
+  right:5px;
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:38px;
+  margin:0;
+  padding:7px;
+  border:0;
+  background:transparent;
+  color:#315b50;
+  cursor:pointer;
+}
+.password-toggle svg {width:23px; height:23px}
+.password-toggle:focus-visible {outline:2px solid #08745d; outline-offset:1px}
+.password-visible .password-toggle {background:#e1f1e9}
+.password-visible .password-toggle svg {opacity:.75}
+

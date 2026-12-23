@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Terms and Conditions · {% endblock %}
+{% block main %}
+<section class="policy-page">
+  <small>{{ campus_name }}</small>
+  <h1>Terms and Conditions</h1>
+  <p>Version {{ terms_version }}</p>
+  <p>Use this portal for your institution’s classes, attendance records and related academic work. Follow the attendance rules your institution gives you.</p>
+
+  <h2>Checking in for a class</h2>
+  <p>Check in only for yourself while attending the class. Scan the current classroom QR code, verify your registered passkey and wait for confirmation. Do not share attendance links or passkeys, submit for another person, falsify a location or bypass a check.</p>
+  <p>The QR code and the check-in form have separate time limits. If a form expires, scan the current code while the session is open. If you cannot check in, tell the instructor during the class.</p>
+
+  <h2>Staff responsibilities</h2>
+  <p>Use only the account assigned to you. Keep passwords, setup keys and verification codes private. Sign out when you finish, especially on a shared device. Report lost access or unexpected account activity to the administrator.</p>
+  <p>Check the roster, classroom point and period before taking attendance. Use student information only for authorized academic work. Keep uploaded lists and downloaded reports private, and share them only with authorized recipients.</p>
+
+  <h2>Corrections and questions</h2>
+  <p>Device verification and network access can be unreliable. If a mark is incorrect, contact the instructor with the date and period. Staff can request a correction for a closed class. Administrators review those requests.</p>
+  <p>For questions about these terms or how records are handled, contact your institution’s attendance administrator.</p>
+  {% if user.is_authenticated %}
+    {% if user.current_terms %}
+      <label class="map-choice"><input type="checkbox" checked disabled><span>Accepted on {{ user.terms_accepted_at|date:"j M Y, H:i" }} IST · Version {{ user.terms_version }}</span></label>
+    {% else %}
+      <form method="post">{% csrf_token %}
+        {% include "permissions.html" %}
+        <button>Accept and continue</button>
+      </form>
+    {% endif %}
+  {% endif %}
+  <div class="related"><a href="{% url 'privacy' %}">Privacy Policy</a><a href="/">Return to portal</a></div>
+</section>
+{% endblock %}

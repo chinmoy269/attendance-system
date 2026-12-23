@@ -1,0 +1,12 @@
+{% if permission_boxes %}
+<fieldset class="permissions">
+  <legend>Permissions</legend>
+  {% for key,label in permission_boxes %}
+    {% if key == "terms" %}<input type="hidden" name="terms_version" value="{{ terms_version }}">{% endif %}
+    <label><input type="checkbox" required autocomplete="off" data-choice="{{ key }}" name="allow_{{ key }}" value="yes">
+      <span>{{ label }}{% if key == "terms" %} <a href="{% url 'terms' %}" target="_blank" rel="noopener">Terms and Conditions</a> (v{{ terms_version }}).{% endif %}</span>
+    </label>
+  {% endfor %}
+  <p>Choices are saved on this browser for 30 days. <a href="{% url 'privacy' %}#choices" target="_blank" rel="noopener">Privacy and choices</a></p>
+</fieldset>
+{% endif %}

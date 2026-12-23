@@ -1,0 +1,21 @@
+.footer-inner, .footer-inner > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+.footer-inner {
+  box-sizing: border-box;
+  width: min(94%, 1400px);
+  margin: auto;
+  padding: 22px 0;
+  justify-content: space-between;
+  font-size: .84rem;
+  color: var(--body-quiet-color, #516964);
+  overflow-wrap: anywhere;
+}
+.footer-inner a {font-weight: 600}
+@media (max-width: 720px) {
+  .footer-inner {flex-direction: column-reverse; text-align: center; gap: 12px}
+  .footer-inner > div {justify-content: center; gap: 8px 16px}
+}

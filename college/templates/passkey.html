@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+<section class="compact">
+  {% if mode == "enroll" %}
+  <h1>Register your passkey</h1>
+  <p>Use the enrollment code given to you by your administrator. Register on the device you will use for attendance.</p>
+  {% else %}
+  <h1>Confirm attendance</h1>
+  <p>Enter your student ID, then approve the passkey prompt on your device.</p>
+  {% endif %}
+  <form id="passkey-form" data-mode="{{ mode }}"
+    {% if mode == "enroll" %}
+    data-options="{% url 'passkey_register_options' %}" data-finish="{% url 'passkey_register_finish' %}"
+    {% else %}
+    data-options="{% url 'passkey_checkin_options' %}" data-finish="{% url 'passkey_checkin_finish' %}"
+    {% endif %}>
+    {% csrf_token %}
+    {% if mode == "enroll" %}
+      <label>Enrollment code<input name="code" required autocomplete="off" maxlength="100"></label>
+      <label><input type="checkbox" name="terms" required data-version="{{ terms_version }}">
+        I agree to the <a href="{% url 'terms' %}" target="_blank" rel="noopener">Terms and Conditions</a> and allow storage of my passkey public credential.</label>
+    {% else %}
+      <label>Student ID<input name="uid" required autocomplete="username" maxlength="50"></label>
+    {% endif %}
+    <p class="hint">Your device handles fingerprint, face or PIN verification. The portal stores your public credential.</p>
+    <p id="passkey-status" role="status" aria-live="polite"></p>
+    <button type="submit">{% if mode == "enroll" %}Register passkey{% else %}Verify passkey{% endif %}</button>
+  </form>
+  {% if mode == "checkin" %}<p>First time? Ask your administrator for a code, then <a href="{% url 'passkey_enroll' %}">register your passkey</a> and scan the classroom QR again.</p>{% endif %}
+</section>
+<script defer src="{% static 'passkey.js' %}"></script>
+{% endblock %}

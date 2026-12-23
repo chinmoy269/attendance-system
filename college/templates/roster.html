@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block main %}
+<div class="directory">
+<div class="section-title"><h1>Students</h1><div class="actions">{% if user.is_superuser %}{% if archived %}<a href="/students/">Active students</a>{% else %}<a href="?archived=1">Archived students</a>{% endif %}{% endif %}<a class="btn alt" href="/students/import/">Import roster</a><a class="btn" href="/students/add/">Add student</a></div></div>
+<section>{% include "filter_panel.html" with action="Search" directory=True %}</section>
+<section><div class="section-title"><h2>{{ archived|yesno:"Archived,Active" }} students · {{ results.paginator.count }}</h2>{% include "pages.html" %}</div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Unique ID</th><th>Student name</th><th>Department</th><th>Course</th><th>Batch</th><th>Semester</th><th>Section</th><th>Actions</th></tr></thead>
+<tbody>{% for student in results %}{% with s=student.section %}<tr>
+<td>{{ student.uid }}</td><td>{{ student.name }}</td><td>{{ s.course.department }}</td><td>{{ s.course }}</td><td>{{ s.batch }}</td><td>{{ s.semester }}</td>
+<td><a href="/routine/?section={{ s.pk }}" title="View weekly routine">{{ s.letter }}</a></td>
+<td>{% if archived %}<form method="post" action="{% url 'restore' student.pk %}" data-confirm="Restore {{ student.name }}?">{% csrf_token %}<button class="link">Restore</button></form>{% elif s.pk in editable %}<a href="{% url 'edit' student.pk %}">Edit</a>{% else %}View only{% endif %}
+{% if can_enroll and not archived %}<form method="post" action="{% url 'passkey_invite' student.pk %}">{% csrf_token %}<button class="link">Issue passkey code</button></form>{% endif %}</td>
+</tr>{% endwith %}{% empty %}<tr><td colspan="8">No students match your search.</td></tr>{% endfor %}</tbody></table></div>
+</section></div>{% endblock %}

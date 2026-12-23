@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block main %}
+<h1>Attendance reports</h1>
+<section><form method="get"><div class="filters">{{ form.as_div }}</div>
+<p>Closed classes only. Low attendance means below {{ threshold }}%.</p>
+<div class="actions"><button>Apply filters</button><button name="export" value="xlsx" class="alt">Download Excel</button><button name="export" value="pdf" class="alt">Download PDF</button><a href="/reports/">Reset</a></div></form>
+<div class="scroll"><table><thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="7">No matching attendance records.</td></tr>{% endfor %}</tbody></table></div>
+{% if rows.has_previous %}<a href="?{{ params }}&page={{ rows.previous_page_number }}">Previous</a>{% endif %}
+Page {{ rows.number }} of {{ rows.paginator.num_pages }}
+{% if rows.has_next %}<a href="?{{ params }}&page={{ rows.next_page_number }}">Next</a>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+<div class="footer-inner">
+  <span>© {% now "Y" %} {{ campus_name }}. All rights reserved.</span>
+  <div>
+    {% if site_phone %}<a href="tel:{{ phone_number }}">{{ site_phone }}</a>{% endif %}
+    {% if site_email %}<a href="mailto:{{ site_email }}">{{ site_email }}</a>{% endif %}
+    <a href="{% url 'terms' %}">Terms and Conditions</a>
+    <a href="{% url 'privacy' %}">Privacy Policy</a>
+  </div>
+</div>
